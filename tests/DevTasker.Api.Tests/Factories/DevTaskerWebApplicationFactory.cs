@@ -1,5 +1,6 @@
 ﻿using DevTasker.Infrastructure;
 
+using Microsoft.AspNetCore.Authentication;
 using Microsoft.AspNetCore.Hosting;
 using Microsoft.AspNetCore.Mvc.Testing;
 using Microsoft.EntityFrameworkCore;
@@ -25,6 +26,8 @@ public class DevTaskerWebApplicationFactory : WebApplicationFactory<Program>
 
             services.AddDbContext<DevTaskerDbContext>(options =>
                 options.UseInMemoryDatabase("TestDb"));
+            services.AddAuthentication("Test")
+                .AddScheme<AuthenticationSchemeOptions, TestAuthHandler>("Test", options => { });
         });
     }
 }

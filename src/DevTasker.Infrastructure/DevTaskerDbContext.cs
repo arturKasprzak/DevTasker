@@ -27,7 +27,8 @@ public class DevTaskerDbContext : DbContext
             {
                 Id = Guid.Parse("11111111-1111-1111-1111-111111111111"),
                 Email = "test.user@devtasker.com",
-                Name = "Test User"
+                Name = "Test User",
+                PasswordHash = "Password"
             });
         });
 

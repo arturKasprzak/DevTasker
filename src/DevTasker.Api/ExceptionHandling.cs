@@ -23,6 +23,20 @@ public class ExceptionHandling : IExceptionHandler
             return ValueTask.FromResult(true);
         }
 
+        if (exception is EmailAlreadyExistsException)
+        {
+            httpContext.Response.StatusCode = StatusCodes.Status409Conflict;
+
+            return ValueTask.FromResult(true);
+        }
+
+        if (exception is InvalidCredentialsException)
+        {
+            httpContext.Response.StatusCode = StatusCodes.Status401Unauthorized;
+
+            return ValueTask.FromResult(true);
+        }
+
         return ValueTask.FromResult(false);
     }
 }

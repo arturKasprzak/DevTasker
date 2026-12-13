@@ -1,10 +1,12 @@
 ﻿using DevTasker.Application;
 using DevTasker.Domain;
 
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
 namespace DevTasker.Api.Controllers;
 
+[Authorize]
 [ApiController]
 [Route("api/mvc/[controller]")]
 public class TasksController : ControllerBase

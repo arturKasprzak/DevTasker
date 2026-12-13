@@ -11,7 +11,7 @@ public class TaskAssignedNotificationServiceTests
     public async Task NotifyTaskAssignedAsync_UserIsNotNull_SendMessageAsync()
     {
         //Arrange
-        User user = new User("test.user@devtasker.com", "Test User");
+        User user = new User("test.user@devtasker.com", "Test User", "Password");
         var taskTitle = "Test 1";
         var mockLogger = new Mock<ILogger<TaskAssignedNotificationService>>();
         var mockNotificationSender = new Mock<INotificationSender>();

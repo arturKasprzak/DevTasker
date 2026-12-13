@@ -74,6 +74,10 @@ namespace DevTasker.Infrastructure.Migrations
                         .HasMaxLength(256)
                         .HasColumnType("character varying(256)");
 
+                    b.Property<string>("PasswordHash")
+                        .IsRequired()
+                        .HasColumnType("text");
+
                     b.HasKey("Id");
 
                     b.ToTable("Users");
@@ -83,7 +87,8 @@ namespace DevTasker.Infrastructure.Migrations
                         {
                             Id = new Guid("11111111-1111-1111-1111-111111111111"),
                             Email = "test.user@devtasker.com",
-                            Name = "Test User"
+                            Name = "Test User",
+                            PasswordHash = "Password"
                         });
                 });
 
