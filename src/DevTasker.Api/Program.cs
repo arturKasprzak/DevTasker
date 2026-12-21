@@ -1,4 +1,5 @@
 using System.ComponentModel.DataAnnotations;
+using System.Security.Claims;
 using System.Text;
 
 using DevTasker.Api;
@@ -163,7 +164,7 @@ app.MapGet("api/tasks/{id}", async (Guid id, ITaskService service) =>
     return Results.Ok(response);
 });
 
-app.MapPost("api/tasks", async (CreateTaskRequest request, ITaskService service, IUserRepository userRepo) =>
+app.MapPost("api/tasks", async (CreateTaskRequest request, ITaskService service, IUserRepository userRepo, HttpContext httpContext) =>
 {
     User? user = null;
     if (request.UserId.HasValue)
@@ -173,7 +174,10 @@ app.MapPost("api/tasks", async (CreateTaskRequest request, ITaskService service,
             throw new UserNotFoundException(request.UserId.Value);
     }
 
-    var taskItem = new TaskItem(request.Title, request.Description, request.Status, user);
+    var userIdStr = httpContext.User.FindFirst(ClaimTypes.NameIdentifier)?.Value;
+    var ownerId = Guid.Parse(userIdStr!);
+
+    var taskItem = new TaskItem(request.Title, ownerId, request.Description, request.Status, user);
     await service.AddNewTaskItemAsync(taskItem);
 
     return Results.Created($"/api/tasks/{taskItem.Id}", taskItem.Id);

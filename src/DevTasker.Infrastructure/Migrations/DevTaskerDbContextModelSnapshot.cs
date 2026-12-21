@@ -34,6 +34,9 @@ namespace DevTasker.Infrastructure.Migrations
                     b.Property<string>("Description")
                         .HasColumnType("text");
 
+                    b.Property<Guid>("OwnerId")
+                        .HasColumnType("uuid");
+
                     b.Property<bool>("Status")
                         .HasColumnType("boolean");
 
@@ -53,6 +56,7 @@ namespace DevTasker.Infrastructure.Migrations
                         {
                             Id = new Guid("22222222-2222-2222-2222-222222222222"),
                             AssignedUserId = new Guid("11111111-1111-1111-1111-111111111111"),
+                            OwnerId = new Guid("11111111-1111-1111-1111-111111111111"),
                             Status = true,
                             Title = "Add TextBox"
                         });

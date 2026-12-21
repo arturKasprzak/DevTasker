@@ -43,7 +43,7 @@ public class TasksControllerTests
     {
         // Arrange 
 
-        var newTaskItem = new TaskItem("Title", null, null, null);
+        var newTaskItem = new TaskItem("Title", Guid.NewGuid(), null, null, null);
 
         _mockTaskService
             .Setup(service => service.GetTaskItemAsync(newTaskItem.Id))

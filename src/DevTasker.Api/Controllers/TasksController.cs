@@ -1,4 +1,6 @@
-﻿using DevTasker.Application;
+﻿using System.Security.Claims;
+
+using DevTasker.Application;
 using DevTasker.Domain;
 
 using Microsoft.AspNetCore.Authorization;
@@ -65,7 +67,10 @@ public class TasksController : ControllerBase
                 throw new UserNotFoundException(request.UserId.Value);
         }
 
-        var taskItem = new TaskItem(request.Title, request.Description, request.Status, user);
+        var userIdStr = HttpContext.User.FindFirst(ClaimTypes.NameIdentifier)?.Value;
+        var ownerId = Guid.Parse(userIdStr!);
+
+        var taskItem = new TaskItem(request.Title, ownerId, request.Description, request.Status, user);
         await _taskService.AddNewTaskItemAsync(taskItem);
 
         return CreatedAtAction(nameof(GetById), new { id = taskItem.Id}, taskItem.Id);
@@ -74,12 +79,18 @@ public class TasksController : ControllerBase
     [HttpPut("{id}")]
     public async Task<IActionResult> Update(Guid id, UpdateTaskRequest request)
     {
+        var existingTask = await _taskService.GetTaskItemAsync(id);
+        if (existingTask is null)
+            throw new TaskNotFoundException(id);
+
+        var userIdStr = HttpContext.User.FindFirst(ClaimTypes.NameIdentifier)?.Value;
+        if (existingTask.OwnerId != Guid.Parse(userIdStr!))
+            return Forbid();
+
         var appRequest = new UpdateTaskItemRequest(request.Title, request.Description, request.Status, request.UserId);
         var taskItem = await _taskService.UpdateTaskItemAsync(id, appRequest);
         if (taskItem is null)
-        {
             throw new TaskNotFoundException(id);
-        }
 
         var response = new TaskResponse(
         taskItem.Id,
@@ -95,6 +106,15 @@ public class TasksController : ControllerBase
     [HttpDelete("{id}")]
     public async Task<IActionResult> Delete(Guid id)
     {
+
+        var existingTask = await _taskService.GetTaskItemAsync(id);
+        if (existingTask is null)
+            throw new TaskNotFoundException(id);
+
+        var userIdStr = HttpContext.User.FindFirst(ClaimTypes.NameIdentifier)?.Value;
+        if (existingTask.OwnerId != Guid.Parse(userIdStr!))
+            return Forbid();
+
         var taskItem = await _taskService.RemoveTaskItemAsync(id);
         if (taskItem is null)
             throw new TaskNotFoundException(id);

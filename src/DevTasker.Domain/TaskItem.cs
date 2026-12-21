@@ -7,14 +7,16 @@ public class TaskItem
     public string? Description { get; private set; }
     public bool Status { get; private set; }
     public User? AssignedUser { get; private set; }
+    public Guid OwnerId { get; private set; }
 
     private TaskItem()
     {        
     }
 
-    public TaskItem(string title, string? description, bool? status, User? assignedUser)
+    public TaskItem(string title, Guid ownerId, string? description, bool? status, User? assignedUser)
     {
         Id = Guid.NewGuid();
+        OwnerId = ownerId;
         ChangeTitle(title);
         ChangeDescription(description);
         if(assignedUser != null)

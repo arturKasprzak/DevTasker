@@ -13,7 +13,7 @@ public class TaskServiceTests
         var mockTaskRepository = new Mock<ITaskRepository>();
         var expectedTask = new List<TaskItem>
         {
-            new ("Title", null, null, null)
+            new ("Title", Guid.NewGuid(), null, null, null)
         };
 
         mockTaskRepository
@@ -38,7 +38,7 @@ public class TaskServiceTests
         // Arrange
 
         var mockTaskRepository = new Mock<ITaskRepository>();
-        var newTaskItem = new TaskItem("Title", null, null, null);
+        var newTaskItem = new TaskItem("Title", Guid.NewGuid(), null, null, null);
 
         mockTaskRepository
             .Setup(repo => repo.AddNewTaskItemAsync(newTaskItem))
@@ -62,7 +62,7 @@ public class TaskServiceTests
 
         var mockTaskRepository = new Mock<ITaskRepository>();
 
-        var taskItem = new TaskItem("Title", null, null, null);
+        var taskItem = new TaskItem("Title", Guid.NewGuid(), null, null, null);
 
         mockTaskRepository
             .Setup(repo => repo.GetTaskItemAsync(taskItem.Id))
@@ -87,7 +87,7 @@ public class TaskServiceTests
         // Arrange
 
         var mockTaskRepository = new Mock<ITaskRepository>();
-        var taskItem = new TaskItem("Title", null, null, null);
+        var taskItem = new TaskItem("Title", Guid.NewGuid(), null, null, null);
 
         mockTaskRepository
             .Setup(repo => repo.RemoveTaskItemAsync(taskItem.Id))
@@ -114,7 +114,7 @@ public class TaskServiceTests
         var mockTaskRepository = new Mock<ITaskRepository>();
         var oldTitle = "Title";
         var newTitle = "New Title";
-        var taskItem = new TaskItem(oldTitle, null, null, null);
+        var taskItem = new TaskItem(oldTitle, Guid.NewGuid(), null, null, null);
         var request = new UpdateTaskItemRequest(newTitle, null, null, null);
 
         mockTaskRepository
